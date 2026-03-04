@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Online Shop - Evara Psalm</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+html{scroll-behavior:smooth;}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#F7E6EF;
+color:#333;
+}
+
+/* LOADING */
+#loading{
+position:fixed;
+width:100%;
+height:100vh;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+opacity:1;
+transition:opacity 0.8s ease;  /* Smooth fade */
+}
+
+#loading.fade-out{
+opacity:0;
+pointer-events:none;
+}
+
+#loading img{
+width:160px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+/* HEADER */
+header{
+position:fixed;
+width:100%;
+top:0;
+background:white;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+z-index:1000;
+}
+
+header h2{
+color:#8B004B;
+}
+
+/* NAVIGATION */
+nav{
+display:flex;
+}
+
+nav a{
+margin-left:25px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a:hover{
+color:#8B004B;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+color:#8B004B;
+}
+
+/* HERO */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:120px 8% 60px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero-text h1{
+font-size:50px;
+color:#8B004B;
+}
+
+.hero-text h3{
+margin:10px 0;
+color:#555;
+}
+
+.hero-text p{
+margin:15px 0;
+line-height:1.6;
+}
+
+.hero-text button{
+padding:12px 30px;
+border:none;
+background:#8B004B;
+color:white;
+cursor:pointer;
+border-radius:8px;
+}
+
+.hero img{
+width:480px;
+max-width:100%;
+}
+
+/* SECTION */
+.section{
+padding:80px 8%;
+text-align:center;
+}
+
+.section h2{
+font-size:32px;
+margin-bottom:40px;
+color:#8B004B;
+}
+
+/* PRODUCTS */
+.products-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+/* Make product cards square */
+.products-grid .product{
+aspect-ratio:1 / 1;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.products-grid .product img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product-content{
+padding:15px;
+text-align:left;
+}
+
+.price{
+color:#8B004B;
+font-weight:600;
+margin:8px 0;
+}
+
+.buy-btn{
+width:100%;
+padding:10px;
+border:none;
+background:#8B004B;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:14px;
+}
+
+/* BUNDLE GRID */
+.bundle-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:10px;
+}
+
+.bundle-grid img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* SLIDER */
+.slider{
+position:relative;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,0.4);
+color:white;
+border:none;
+padding:6px 10px;
+cursor:pointer;
+border-radius:50%;
+}
+
+.left{left:10px;}
+.right{right:10px;}
+
+/* FOOTER */
+footer{
+background:#8B004B;
+color:white;
+padding:40px;
+text-align:center;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+
+nav{
+position:absolute;
+top:70px;
+right:0;
+background:white;
+width:220px;
+display:none;
+flex-direction:column;
+padding:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+border-radius:0 0 0 10px;
+}
+
+nav a{
+margin:10px 0;
+}
+
+nav.active{
+display:flex;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero img{
+margin-top:20px;
+}
+
+/* Make products square on mobile too */
+.products-grid .product{
+aspect-ratio:1 / 1;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.products-grid .product img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product-content{
+padding:10px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div id="loading">
+<img src="339560459_771760327827858_4863895286990731876_n-removebg-preview.png">
+</div>
+
+<header>
+<h2>Evara Psalm</h2>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navMenu">
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-text">
+<h1>Welcome to My Online Shop</h1>
+<h3>Online Seller: Christine Hamoy</h3>
+<p>Official Account of Evara-Psalm. We offer affordable, high quality products and curated bundles just for you.</p>
+<button onclick="goSeller()">Click here for more information</button>
+</div>
+<img src="INTRO.jpg">
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+<h2>Featured Products</h2>
+
+<!-- CATEGORY FILTERS -->
+<div style="margin-bottom:30px;">
+<button class="buy-btn" style="background:#555;margin:5px;" onclick="filterCategory('all')">All</button>
+<button class="buy-btn" style="background:#8B004B;margin:5px;" onclick="filterCategory('cars')">Cars</button>
+<button class="buy-btn" style="background:#8B004B;margin:5px;" onclick="filterCategory('students')">For Students</button>
+<button class="buy-btn" style="background:#8B004B;margin:5px;" onclick="filterCategory('beauty')">Beauty</button>
+</div>
+
+<div class="products-grid" id="productGrid">
+
+<!-- Cars -->
+<div class="product category cars">
+<img src="CR2.jpg">
+<div class="product-content">
+<h4>Suzuki Minivan 2021</h4>
+<div class="price">₱175,000</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<div class="product category cars">
+<img src="CR1.jpg">
+<div class="product-content">
+<h4>Suzuki Minivan 2020</h4>
+<div class="price">₱178,000</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<!-- Students -->
+<div class="product category students">
+<img src="ST1.jpg">
+<div class="product-content">
+<h4>TOTE BAGS with BIBLE VERSES Prints</h4>
+<div class="price">₱100.00 each</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<div class="product category students">
+<img src="ST2.jpg">
+<div class="product-content">
+<h4>GEL PEN 0.5MM </h4>
+<div class="price">4pcs for ₱40 pesos</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<!-- Beauty -->
+<div class="product category beauty">
+<img src="BT1.jpg">
+<div class="product-content">
+<h4>PEARL BROOCH PIN</h4>
+<div class="price">₱15.00</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<div class="product category beauty">
+<img src="BT2.jpg">
+<div class="product-content">
+<h4>FISHTAIL DRESS</h4>
+<div class="price">₱420</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<!-- More products for variety -->
+<div class="product category students">
+<img src="ST3.jpg">
+<div class="product-content">
+<h4>ROUND ANTI RADIATION GLASSES</h4>
+<div class="price">₱95</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<div class="product category cars">
+<img src="CR3.jpg">
+<div class="product-content">
+<h4>Euro sport E 2022</h4>
+<div class="price">₱15,000</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+<div class="product category beauty">
+<img src="BT3.jpg">
+<div class="product-content">
+<h4>LARGE RIBBON CLIP</h4>
+<div class="price">₱359.00</div>
+<button class="buy-btn" onclick="goSeller()">Click here for more info</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<script>
+function filterCategory(cat){
+    let products = document.querySelectorAll(".products-grid .product");
+    if(cat=="all"){
+        products.forEach(p=>p.style.display="flex");
+    } else {
+        products.forEach(p=>{
+            if(p.classList.contains(cat)){
+                p.style.display="flex";
+            } else {
+                p.style.display="none";
+            }
+        });
+    }
+}
+</script>
+
+
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<h2>Contact Seller</h2>
+<p>
+Facebook: 
+<a href="https://www.facebook.com/crystal.hamoy" target="_blank" style="color:#8B004B; font-weight:600; text-decoration:none;">
+Christine Hamoy (Click to Visit Profile)
+</a>
+</p>
+<p>Location: Digos</p>
+</section>
+
+<footer>
+© 2026 My Online Shop | Evara Psalm
+</footer>
+
+<script>
+window.onload = function(){
+    setTimeout(()=>{
+        let loader = document.getElementById("loading");
+        loader.classList.add("fade-out");
+
+        setTimeout(()=>{
+            loader.style.display = "none";
+        }, 800); // must match transition time
+    },2000);
+}
+
+function goSeller(){
+window.open("https://www.facebook.com/missi.smith.359","_blank");
+}
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+
+function next(btn){
+let img=btn.parentElement.querySelector("img");
+img.src="https://picsum.photos/400/300?random="+Math.floor(Math.random()*100);
+}
+
+function prev(btn){
+let img=btn.parentElement.querySelector("img");
+img.src="https://picsum.photos/400/300?random="+Math.floor(Math.random()*100);
+}
+</script>
+
+</body>
+</html>
